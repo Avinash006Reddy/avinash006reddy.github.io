@@ -4,8 +4,9 @@ const pillCls={Planned:'plan',Concept:'plan',Completed:'cmp'};
 const grid=$('#grid'), dlg=$('#dossier'), body=$('#dossier-body');
 
 function card(p){return `<button class="card reveal" data-id="${p.id}" data-cat="${p.cat}" aria-haspopup="dialog">
-<span class="meta"><span class="pill ${pillCls[p.status]||''}">${p.status}</span><span>${esc(p.when)}</span></span>
+<span class="cat-l">${esc(p.cat)}</span><span class="meta"><span class="pill ${pillCls[p.status]||''}">${p.status}</span><span class="badge ${role(p)[0]}">${role(p)[1]}</span></span><span class="meta">${esc(p.when)}</span>
 <h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p><span class="meta">${esc(p.kind)}</span><span class="open">Open the dossier</span></button>`}
+const role=p=>/^Team/.test(p.kind)?['team','Team']:/^Individual/.test(p.kind)?['ind','Individual']:['na','Role not stated'];
 const list=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
 function dossier(p){
  let h=`<div class="dossier"><span class="meta"><span class="pill ${pillCls[p.status]||''}">${p.status}</span><span>${esc(p.when)}</span><span>${esc(p.kind)}</span></span><h2 id="dt">${esc(p.title)}</h2>

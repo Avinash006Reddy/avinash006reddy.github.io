@@ -122,3 +122,9 @@ footer{background:#14100d;text-align:center;padding:36px 24px;font:400 .8rem var
 .dossier{padding:34px 20px 24px}.doc{grid-template-columns:1fr}.doc .b{grid-row:auto;grid-column:1}.letter{padding:30px 22px}.letter dl{grid-template-columns:1fr}.poster{padding:34px 18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 @media print{header,.scroll,body::after{display:none}}
+
+.portrait{padding:0;overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.25) contrast(1.05)}
+.portrait .ph{display:none;padding:20px}.portrait.empty .ph{display:block}
+.badge{font:500 .72rem var(--label);letter-spacing:.14em;text-transform:uppercase;padding:2px 9px;background:var(--brass);color:var(--ink)}
+.badge.team{background:var(--wood);color:var(--paper)}.badge.ind{background:var(--orange);color:var(--paper)}.badge.na{background:var(--sand)}
+.cat-l{font:500 .78rem var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
