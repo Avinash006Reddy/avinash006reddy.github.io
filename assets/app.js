@@ -43,7 +43,11 @@ new MutationObserver(()=>grid.querySelectorAll('.reveal').forEach(el=>io.observe
 const links=[...ul.querySelectorAll('a')],secs=links.map(a=>$(a.getAttribute('href')));
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 secs.forEach(s=>s&&so.observe(s));
-/* contact: opens the visitor's email client (static site, no server) */
-$('#cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;
- location.href='mailto:madireddyavinashreddy@gmail.com?subject='+encodeURIComponent(f.subject.value||'Portfolio enquiry')+'&body='+encodeURIComponent(f.message.value+'\n\n— '+f.name.value+' ('+f.email.value+')')});
+/* contact: opens a prepared Gmail draft (static site, no server) */
+const TO='madireddyavinashreddy@gmail.com';
+const draft=f=>({s:f.subject.value||'Portfolio enquiry',b:f.message.value+'\n\n— '+f.name.value+' ('+f.email.value+')'});
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const d=draft(e.target);
+ window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&su='+encodeURIComponent(d.s)+'&body='+encodeURIComponent(d.b),'_blank','noopener')});
+$('#mailto-alt').addEventListener('click',e=>{e.preventDefault();const f=$('#cform');if(!f.reportValidity())return;const d=draft(f);
+ location.href='mailto:'+TO+'?subject='+encodeURIComponent(d.s)+'&body='+encodeURIComponent(d.b)});
 })();
